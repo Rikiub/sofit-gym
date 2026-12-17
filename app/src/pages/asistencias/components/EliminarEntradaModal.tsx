@@ -1,0 +1,60 @@
+import { Text, View } from "react-native";
+import { FontAwesome5 } from "@expo/vector-icons";
+
+import { AppModal } from "@/components/ui/AppModal";
+import { Button } from "@/components/ui/Button";
+import { colors } from "@/theme/colors";
+import { splitFecha } from "../fecha";
+import { styles } from "../styles";
+import type { Asistencia } from "../types";
+
+type EliminarEntradaModalProps = {
+  visible: boolean;
+  item: Asistencia | null;
+  onCancel: () => void;
+  onConfirm: () => void;
+};
+
+export function EliminarEntradaModal({
+  visible,
+  item,
+  onCancel,
+  onConfirm,
+}: EliminarEntradaModalProps) {
+  return (
+    <AppModal
+      visible={visible}
+      title="Confirmar Eliminación"
+      onClose={onCancel}
+      autoHeight
+      bodyStyle={styles.deleteBody}
+    >
+      <FontAwesome5
+        name="exclamation-triangle"
+        size={38}
+        color={colors.danger}
+        style={styles.deleteIcon}
+      />
+      <Text style={styles.deleteQuestion}>¿Está seguro de eliminar esta entrada?</Text>
+
+      {item && (
+        <View style={styles.deleteSummary}>
+          <Text style={styles.deleteText}>
+            <Text style={styles.deleteTextStrong}>Hora:</Text> {splitFecha(item.fecha).hora}
+          </Text>
+          <Text style={styles.deleteText}>
+            <Text style={styles.deleteTextStrong}>Cédula:</Text> {item.cedula_cliente}
+          </Text>
+          <Text style={styles.deleteText}>
+            <Text style={styles.deleteTextStrong}>Cliente:</Text> {item.nombre_cliente}
+          </Text>
+        </View>
+      )}
+
+      <View style={[styles.modalActions, styles.deleteActions]}>
+        <Button label="Cancelar" variant="secondary" onPress={onCancel} style={styles.flexButton} />
+        <Button label="Eliminar" variant="danger" onPress={onConfirm} style={styles.flexButton} />
+      </View>
+    </AppModal>
+  );
+}
